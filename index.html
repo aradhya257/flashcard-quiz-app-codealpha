@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A local-first flashcard study app.">
+  <title>Recall | Flashcards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#study" aria-label="Recall home"><span class="brand-mark">R</span> Recall</a>
+      <div class="topbar-actions">
+        <p id="cardCount" class="card-count" aria-live="polite">0 cards</p>
+        <button id="themeButton" class="icon-button" type="button" title="Toggle color theme" aria-label="Toggle color theme"><i data-lucide="moon"></i></button>
+      </div>
+    </header>
+
+    <section class="study-area" id="study" aria-labelledby="studyHeading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Study deck</p>
+          <h1 id="studyHeading">Keep it fresh.</h1>
+        </div>
+        <div id="progress" class="progress" aria-live="polite">No cards yet</div>
+      </div>
+
+      <div id="emptyStudy" class="empty-study" hidden>
+        <i data-lucide="layers-3"></i>
+        <h2>Your deck is waiting</h2>
+        <p>Add a first flashcard below to start studying.</p>
+      </div>
+
+      <article id="flashcard" class="flashcard" tabindex="0" aria-label="Flashcard. Press enter to flip.">
+        <div class="flashcard-inner">
+          <section class="card-face card-front">
+            <p class="face-label">Question</p>
+            <p id="questionText" class="card-text"></p>
+            <div class="card-footer"><span id="frontTag" class="tag" hidden></span><span>Tap card to reveal</span></div>
+          </section>
+          <section class="card-face card-back">
+            <p class="face-label">Answer</p>
+            <p id="answerText" class="card-text"></p>
+            <div class="card-footer"><span id="backTag" class="tag" hidden></span><span>Tap card to return</span></div>
+          </section>
+        </div>
+      </article>
+
+      <div class="study-controls">
+        <button id="previousButton" class="button button-secondary" type="button"><i data-lucide="arrow-left"></i> Previous</button>
+        <button id="flipButton" class="button button-primary" type="button"><i data-lucide="rotate-3d"></i> Show answer</button>
+        <button id="nextButton" class="button button-secondary" type="button">Next <i data-lucide="arrow-right"></i></button>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Manage flashcards">
+      <section class="editor-panel" aria-labelledby="editorHeading">
+        <div class="panel-heading"><div><p class="eyebrow">Build your deck</p><h2 id="editorHeading">Add a flashcard</h2></div></div>
+        <form id="cardForm">
+          <input id="editingId" type="hidden">
+          <label for="questionInput">Question</label>
+          <textarea id="questionInput" rows="3" placeholder="What do you want to remember?" required></textarea>
+          <label for="answerInput">Answer</label>
+          <textarea id="answerInput" rows="3" placeholder="Write the answer here..." required></textarea>
+          <label for="tagInput">Tag <span>Optional</span></label>
+          <input id="tagInput" type="text" maxlength="28" placeholder="e.g. JavaScript">
+          <div class="form-actions">
+            <button id="cancelEditButton" class="button button-quiet" type="button" hidden>Cancel</button>
+            <button id="saveButton" class="button button-primary" type="submit"><i data-lucide="plus"></i> Add card</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="deck-panel" aria-labelledby="deckHeading">
+        <div class="deck-toolbar">
+          <div><p class="eyebrow">Your library</p><h2 id="deckHeading">All flashcards</h2></div>
+          <label class="search-box" for="searchInput"><i data-lucide="search"></i><input id="searchInput" type="search" placeholder="Search cards"></label>
+        </div>
+        <div id="deckList" class="deck-list" aria-live="polite"></div>
+      </section>
+    </section>
+  </main>
+
+  <template id="cardListItemTemplate">
+    <article class="deck-item">
+      <button class="deck-item-main" type="button"><span class="deck-item-question"></span><span class="deck-item-answer"></span></button>
+      <span class="deck-item-tag tag" hidden></span>
+      <div class="item-actions"><button class="icon-button edit-card" type="button" title="Edit card" aria-label="Edit card"><i data-lucide="pencil"></i></button><button class="icon-button delete-card danger" type="button" title="Delete card" aria-label="Delete card"><i data-lucide="trash-2"></i></button></div>
+    </article>
+  </template>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="script.js"></script>
+</body>
+</html>
